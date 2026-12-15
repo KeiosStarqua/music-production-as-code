@@ -44,8 +44,8 @@
   "tracks": [
     {
       "name": "Drums",
-      "instrument": "drums.lofi",
-      "gain_db": 1.0,
+      "instrument": "drums.909",
+      "gain_db": -1.8,
       "pan": 0.0,
       "effects": [
         {
@@ -60,6 +60,12 @@
           "frequency": 350,
           "gain_db": -1.5,
           "q": 0.707
+        },
+        {
+          "type": "eq",
+          "shape": "high_shelf",
+          "frequency": 4000,
+          "gain_db": 4.0
         },
         {
           "type": "eq",
@@ -744,32 +750,24 @@
             }
           ]
         }
-      ],
-      "instrument_params": {
-        "kick": {
-          "tune": -1.5
-        },
-        "snare": {
-          "tune": 1.0
-        }
-      }
+      ]
     },
     {
       "name": "Hats",
-      "instrument": "drums.lofi",
-      "gain_db": -6.0,
+      "instrument": "drums.909",
+      "gain_db": -5.8,
       "pan": 0.0,
       "effects": [
         {
           "type": "eq",
           "shape": "highpass",
-          "frequency": 280
+          "frequency": 1500
         },
         {
           "type": "eq",
           "shape": "high_shelf",
           "frequency": 11000,
-          "gain_db": 2
+          "gain_db": 3.0
         },
         {
           "type": "tape",
@@ -1903,8 +1901,8 @@
     },
     {
       "name": "Bass",
-      "instrument": "poly.moog_bass",
-      "gain_db": 0.0,
+      "instrument": "synth.poly",
+      "gain_db": 3.8,
       "pan": 0.0,
       "effects": [
         {
@@ -2453,13 +2451,19 @@
         "decay": 0.26,
         "sustain": 0.78,
         "release": 0.14,
-        "cutoff": 520
+        "cutoff": 800,
+        "resonance": 0.1,
+        "filter_env": 1.2,
+        "filter_attack": 0.002,
+        "filter_decay": 0.22,
+        "filter_sustain": 0.22,
+        "filter_release": 0.2
       }
     },
     {
       "name": "Keys",
-      "instrument": "poly.juno_keys",
-      "gain_db": -4.0,
+      "instrument": "synth.poly",
+      "gain_db": -9.0,
       "pan": 0.0,
       "effects": [
         {
@@ -2479,8 +2483,8 @@
         {
           "type": "eq",
           "shape": "high_shelf",
-          "frequency": 9000,
-          "gain_db": 1.5
+          "frequency": 8000,
+          "gain_db": 3.5
         },
         {
           "type": "tape",
@@ -4135,7 +4139,13 @@
         "decay": 0.32,
         "sustain": 0.24,
         "release": 0.42,
-        "cutoff": 1750
+        "cutoff": 1750,
+        "resonance": 0.14,
+        "filter_env": 1.7,
+        "filter_attack": 0.003,
+        "filter_decay": 0.28,
+        "filter_sustain": 0.18,
+        "filter_release": 0.32
       },
       "sends": {
         "Verb": -14
@@ -4143,8 +4153,8 @@
     },
     {
       "name": "Pad",
-      "instrument": "poly.warm_analog_pad",
-      "gain_db": -8.0,
+      "instrument": "synth.poly",
+      "gain_db": -12.7,
       "pan": 0.0,
       "effects": [
         {
@@ -4164,7 +4174,7 @@
         {
           "type": "eq",
           "shape": "lowpass",
-          "frequency": 5200
+          "frequency": 8000
         }
       ],
       "clips": [
@@ -4468,7 +4478,13 @@
         "decay": 1.2,
         "sustain": 0.76,
         "release": 1.7,
-        "cutoff": 950
+        "cutoff": 600,
+        "resonance": 0.08,
+        "filter_env": 0.5,
+        "filter_attack": 0.7,
+        "filter_decay": 1.4,
+        "filter_sustain": 0.4,
+        "filter_release": 1.4
       },
       "sends": {
         "Verb": -8
@@ -4476,8 +4492,8 @@
     },
     {
       "name": "Pluck",
-      "instrument": "poly.trance_pluck",
-      "gain_db": -6.0,
+      "instrument": "synth.poly",
+      "gain_db": -13.9,
       "pan": 0.0,
       "effects": [
         {
@@ -5289,7 +5305,13 @@
         "decay": 0.18,
         "sustain": 0.12,
         "release": 0.36,
-        "cutoff": 2500
+        "cutoff": 2000,
+        "resonance": 0.18,
+        "filter_env": 2.0,
+        "filter_attack": 0.002,
+        "filter_decay": 0.17,
+        "filter_sustain": 0.08,
+        "filter_release": 0.26
       },
       "sends": {
         "Verb": -15
@@ -5297,8 +5319,8 @@
     },
     {
       "name": "Lead",
-      "instrument": "poly.square_lead",
-      "gain_db": -4.0,
+      "instrument": "synth.poly",
+      "gain_db": -7.0,
       "pan": 0.0,
       "effects": [
         {
@@ -5324,7 +5346,7 @@
           "drive_db": 4,
           "wow_cents": 0,
           "flutter_cents": 0,
-          "mix": 0.2
+          "mix": 0.25
         }
       ],
       "clips": [
@@ -5568,7 +5590,13 @@
         "decay": 0.35,
         "sustain": 0.55,
         "release": 0.42,
-        "cutoff": 2700
+        "cutoff": 2000,
+        "resonance": 0.16,
+        "filter_env": 1.2,
+        "filter_attack": 0.005,
+        "filter_decay": 0.3,
+        "filter_sustain": 0.34,
+        "filter_release": 0.35
       },
       "sends": {
         "Verb": -12
