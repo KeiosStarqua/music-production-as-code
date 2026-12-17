@@ -1,0 +1,66 @@
+{
+  "name": "say-you-will-reference-grid",
+  "source": "reference/stems",
+  "format": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "bits_per_sample": 24,
+    "duration_samples": 9204480,
+    "duration_seconds": 191.76
+  },
+  "tempo_bpm": 134.0,
+  "meter": "4/4",
+  "key": "Db major",
+  "grid_fit": {
+    "method": "librosa onset_strength mean over quarter-note grid on the full drums stem; attack threshold fit over 67 bar boundaries",
+    "best_tempo_bpm": 134.0,
+    "quarter_grid_offset_seconds": 0.128,
+    "attack_grid_offset_seconds": 0.119,
+    "bar_samples": 85970.14925373135,
+    "chosen_offset_seconds": 0.119,
+    "chosen_offset_samples": 5712,
+    "note": "0.119 s places attack starts at the bar/beat grid; 0.128 s aligns the onset-strength peaks."
+  },
+  "slice_plan": {
+    "intro": {
+      "clip": "intro",
+      "bars": [1, 1],
+      "start_sample": 0,
+      "end_sample": 91682,
+      "frames": 91682
+    },
+    "phrases": {
+      "count": 53,
+      "phrase_bars": 2,
+      "nominal_frames": 171940.2985074627,
+      "first_phrase_start_sample": 91682,
+      "last_phrase_start_sample": 9032578,
+      "last_phrase_frames": 171902,
+      "covers_bars": [2, 107],
+      "note": "Two-bar slices align with the chord changes (one chord per phrase)."
+    }
+  },
+  "sheet_analysis": {
+    "source": "scores/say-you-will-sheetsage2",
+    "tool": "SheetSage2",
+    "key": "Db major",
+    "chord_cycle": ["Eb:min7", "Ab:7", "F:min7", "Bb:7"],
+    "structure": [
+      {"label": "intro", "start": 0.01, "end": 1.88},
+      {"label": "intro", "start": 1.88, "end": 30.59},
+      {"label": "interlude", "start": 30.59, "end": 59.07},
+      {"label": "verse", "start": 59.07, "end": 88.32},
+      {"label": "chorus", "start": 88.32, "end": 116.79},
+      {"label": "interlude", "start": 116.79, "end": 145.27},
+      {"label": "chorus", "start": 145.27, "end": 174.39},
+      {"label": "outro", "start": 174.39, "end": 191.71558333333334}
+    ],
+    "sheet_tempo_note": "SheetSage2 writes quarter=66; that is half-time notation for the 134 BPM grid."
+  },
+  "verification": {
+    "manifest": "samples/ref/manifest.json",
+    "result": "54 clips x 4 stems concatenate to the original source stems with identical PCM SHA-256 hashes",
+    "reconstructed_mix": "renders/ref-reconstructed-from-samples.wav",
+    "reconstructed_mix_format": "48 kHz / 24-bit stereo, 191.76 s, peak -0.6 dB (ffmpeg volumedetect)"
+  }
+}

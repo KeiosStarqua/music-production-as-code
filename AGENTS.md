@@ -186,6 +186,14 @@ project `opencode.json` (OpenCode), Claude Code local config, and Codex global c
   were removed; only `Ref Drums`, `Ref Bass`, `Ref Other` (unmuted) and `Master 1` remain
   over the full reference length. Groups `Reference Stems` and `Group 2` both list tracks
   23/26/29; verify live before editing.
+- Reusable chops of all four stems live in `samples/ref/`: intro + 53 two-bar phrase
+  samples per stem (bars 2–107, 134 BPM, grid offset 0.119 s), with
+  `samples/ref/manifest.json` (`bars`, `section`, `chord`, file paths, PCM hashes) and
+  `samples/ref/README.md`. WAVs are gitignored (211 MB locally). Rebuild/verify with
+  `scripts/chop_reference_samples.py`: concatenating clips in manifest order reconstructs
+  each source stem bit-exactly, and summing the four reconstructed stems reproduces the
+  full mix (`renders/ref-reconstructed-from-samples.wav`). Grid analysis:
+  `analysis/ref-grid.json`.
 - Mozart `separate_stems` cannot split this reference directly: it needs a library song
   (cover first) and bills 23 credits per started minute (92 credits for 191.7 s vs 60
   balance). So the split stayed local.
