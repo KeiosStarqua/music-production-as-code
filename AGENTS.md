@@ -5,8 +5,24 @@ Indie x bedroom pop beat for the song **"Say You Will"**, made with **SoundCraft
 **Rule: make the music in this repo.** Any music/beat work for this project happens here
 (edit the session, bounce here, update notes/files in this repo) — not in another folder.
 
+## Agent skills
+
+Reusable project skills live in `.agents/skills/<name>/SKILL.md` (discovered by OpenCode/Codex):
+
+- `vibe-sampling` — overall sampling workflow/router
+- `music-crate-digging` — AI source generation, crate digging, stem separation
+- `sample-chopping` — audio analysis, one-shots, chopping, bass extraction
+- `sample-flipping` — pitch/tempo/resampling, key matching, flip sequencing
+- `beat-programming` — drums, bass, arrangement
+- `mix-master` — mixing, mastering, bounce checks
+- `soundcraft-session` — SoundCraft CLI/session editing/output
+
+Load the relevant skill before doing that part of the work. The `music ...` command sketch from the
+sampling notes is not implemented; use `ffmpeg`, temporary `uv` envs, and `soundcraft-cli`.
+
 ## Layout
 
+- `.agents/skills/` — reusable agent skills (see above)
 - `soundcraft/` — SoundCraft session and bounce (the default engine)
 - `muser/` — muser version (JSON project + bounce)
 - `reference/` — reference audio:
@@ -161,12 +177,15 @@ project `opencode.json` (OpenCode), Claude Code local config, and Codex global c
 - Reference beat `reference/[...].mp3` (191.7 s) was split locally with Demucs 4.1.0
   (`htdemucs`, GPU; temporary venv under `/tmp/opencode`, not persistent) into four stems:
   `reference/stems/{drums,bass,other,vocals}.wav` — 48 kHz / 24-bit stereo, 191.76 s.
-- Imported into `soundcraft/say-you-will.scraft` as audio tracks 23/26/29/32 named
-  `Ref Drums`, `Ref Bass`, `Ref Other`, `Ref Vocals`, grouped under `Reference Stems` and
-  muted so the existing 16-bar beat mix stays clean. SoundCraft copied them to
+- Imported into `soundcraft/say-you-will.scraft` as audio tracks named `Ref Drums`,
+  `Ref Bass`, `Ref Other`, `Ref Vocals`. SoundCraft copied them to
   `soundcraft/Audio Files/*.wav`; keep that folder with the session. The timeline is now
-  full-length 191.76 s; unmute/solo the group to sample. Whole-session bounce check:
+  full-length 191.76 s (9204480 samples). Whole-session bounce check:
   −16.54 LUFS, peak −0.87 dBFS.
+- Current state after commit `181ecf7`: the old 16-bar instrument tracks and `Ref Vocals`
+  were removed; only `Ref Drums`, `Ref Bass`, `Ref Other` (unmuted) and `Master 1` remain
+  over the full reference length. Groups `Reference Stems` and `Group 2` both list tracks
+  23/26/29; verify live before editing.
 - Mozart `separate_stems` cannot split this reference directly: it needs a library song
   (cover first) and bills 23 credits per started minute (92 credits for 191.7 s vs 60
   balance). So the split stayed local.
