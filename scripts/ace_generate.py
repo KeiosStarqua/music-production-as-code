@@ -3,6 +3,9 @@
 
 Requires Python 3.10+ and requests (`pip install requests`).
 
+If ACE_API_KEY is not exported, it is also read from a `.env` file in the current folder
+(already-set environment variables take precedence).
+
 Usage:
   export ACE_API_KEY=...
   python scripts/ace_generate.py \
@@ -29,6 +32,24 @@ import requests
 BASE = os.environ.get("ACE_API_BASE_URL", "https://api.acemusic.ai").rstrip("/")
 MODEL = "acemusic1.0"
 WAIT_LIMIT_SEC = 900  # sample-script limit, not an API task limit
+
+
+def load_dotenv(path: Path) -> None:
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].lstrip()
+        if "=" not in line:
+            continue
+        key, value = (part.strip() for part in line.split("=", 1))
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = value
 
 
 def api_headers(api_key: str) -> dict:
@@ -149,6 +170,7 @@ def main() -> int:
     parser.add_argument("--out", default="song.mp3", help="Output audio path (default: song.mp3)")
     args = parser.parse_args()
 
+    load_dotenv(Path.cwd() / ".env")
     api_key = os.environ.get("ACE_API_KEY")
     if not api_key:
         print("Error: set ACE_API_KEY first.", file=sys.stderr)

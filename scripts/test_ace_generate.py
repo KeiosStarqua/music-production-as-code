@@ -61,19 +61,28 @@ class AceGenerateTest(unittest.TestCase):
         FakeAce.submitted = None
         try:
             with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / ".env").write_text(
+                    "ACE_API_KEY=from-dotenv\nACE_IDEMPOTENCY_KEY=from-dotenv\n# comment\n",
+                    encoding="utf-8",
+                )
                 out = Path(tmp) / "song.mp3"
-                env = {"ACE_API_KEY": "test-key", "ACE_TASK_ID": "", "ACE_IDEMPOTENCY_KEY": ""}
+                env = {"ACE_IDEMPOTENCY_KEY": "from-env", "ACE_TASK_ID": ""}
                 argv = ["ace_generate.py", "--style", "dreamy synthwave, airy female vocal",
                         "--lyrics", "[Verse]\nHello\n[Chorus]\nAgain", "--out", str(out)]
-                with mock.patch.dict(os.environ, env), mock.patch.object(sys, "argv", argv), \
-                        mock.patch.object(ace, "BASE", f"http://127.0.0.1:{server.server_port}"), \
-                        mock.patch.object(ace.time, "sleep", lambda _: None):
-                    self.assertEqual(ace.main(), 0)
+                old_cwd = os.getcwd()
+                os.chdir(tmp)
+                try:
+                    with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sys, "argv", argv), \
+                            mock.patch.object(ace, "BASE", f"http://127.0.0.1:{server.server_port}"), \
+                            mock.patch.object(ace.time, "sleep", lambda _: None):
+                        self.assertEqual(ace.main(), 0)
+                finally:
+                    os.chdir(old_cwd)
                 self.assertEqual(out.read_bytes(), b"FAKEAUDIO")
                 path, auth, key, body = FakeAce.submitted
                 self.assertEqual(path, "/v1/tasks")
-                self.assertEqual(auth, "Bearer test-key")
-                self.assertTrue(key)
+                self.assertEqual(auth, "Bearer from-dotenv")
+                self.assertEqual(key, "from-env")
                 self.assertEqual(body, {
                     "capability": "song_generate",
                     "params": {

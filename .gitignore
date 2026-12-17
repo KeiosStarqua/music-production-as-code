@@ -13,6 +13,12 @@ Autosave/
 *.scraft.bak
 *.tmp
 
+# Local secrets
+.env
+
+# Python bytecode
+__pycache__/
+
 # OS noise
 .DS_Store
 Thumbs.db
