@@ -12,8 +12,11 @@ Indie x bedroom pop beat for the song **"Say You Will"**, made with **SoundCraft
 - `reference/` — reference audio:
   `[FREE] Indie x Bedroom Pop Type Beat - ＂say you will＂.mp3` (191.7 s)
 - `scripts/` — ACE Music API helpers + local fake-API tests
-- `scores/` — target output for `scripts/ace_transcribe.py` (not created until a
-  transcription succeeds)
+- `scores/` — score transcriptions:
+  - `scores/say-you-will-sheetsage2/` — SheetSage2 output for the reference beat
+    (score.abc, MIDI, annotations, rendered sheet PDF/PNG + piano preview) — see its README
+  - `scores/say-you-will/` — target output for `scripts/ace_transcribe.py` (not
+    created yet; ACE account balance is $0)
 
 ## Deliverables
 
@@ -127,6 +130,22 @@ Base URL `https://api.acemusic.ai`, auth `Authorization: Bearer $ACE_API_KEY`.
   colon notation), `keys[]`, `structures[]`, `abc`/`abc_melody` (may be null), MIDI URLs.
   Test: `python3 scripts/test_ace_transcribe.py`. **Pending**: no score for the reference
   beat yet — upload failed with 402 at $0.00 balance; rerun after top-up.
+
+## SheetSage2 (audio → lead sheet via Colab)
+
+SheetSage2 (`m-a-p/SheetSage2`, 57M adapter over 2.5GB MERT-v2-FullSong) works via the
+`colab` CLI with a T4 session (~65 s for the 191.7 s reference, peak 3.2 GB VRAM):
+
+- Create session: `colab new -s sgpu --gpu T4`; upload audio with `colab upload -s sgpu <mp3> /content/reference.mp3`.
+- On the VM, `snapshot_download("m-a-p/SheetSage2", local_dir="/content/SheetSage2")`
+  and the MERT-v2 parent to `/content/MERT-v2-FullSong`; `pip install pretty_midi mido mir_eval`.
+  Colab's Python 3.13 / torch 2.14 / transformers 5.24 work fine with the current repo code
+  using `--dtype fp32` (T4 has no native BF16).
+- Run `python infer.py /content/reference.mp3 --model /content/SheetSage2 --output /content/out --device cuda --dtype fp32`.
+  Rendering: `python setup_render.py --with-deps` then `render.py --input /content/out --output /content/rendered --audio --score pdf,svg,png`.
+- Outputs: `score.abc`, `transcription.mid`, `melody*.mid`, `chords.mid`, `events.json`,
+  `*.lab`, `tokens.json`, `playback.json`; render adds PDF/SVG/PNG sheet music and `piano_mix.wav`.
+- Always `colab stop -s sgpu` when done. Result for the reference lives in `scores/say-you-will-sheetsage2/`.
 
 ## Verification
 

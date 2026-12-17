@@ -1,0 +1,51 @@
+{
+  "audio": "reference.mp3",
+  "duration_seconds": 191.71558333333334,
+  "prompts": [
+    "timestamp",
+    "downbeat_meter",
+    "structure",
+    "key",
+    "chord_full",
+    "melody_full"
+  ],
+  "preset": "default",
+  "melody_only": false,
+  "dtype": "fp32",
+  "window_seconds": 300.0,
+  "overlap_seconds": 200.0,
+  "lookahead_seconds": 100.0,
+  "windows": [
+    {
+      "start": 0.0,
+      "end": 191.71558333333334,
+      "accept_start": 0.0,
+      "accept_end": 191.71558333333334,
+      "prefix_end": 0.0,
+      "generation_stop": null,
+      "window_index": 0,
+      "prefix_tokens": 0,
+      "tokens": 1128,
+      "events": 297,
+      "accepted_events": 296,
+      "elapsed_seconds": 19.562293302
+    }
+  ],
+  "elapsed_seconds": 21.26358334599996,
+  "warnings": [],
+  "peak_gpu_mib": 3225.28955078125,
+  "melody_notes": 194,
+  "vocal_notes": 0,
+  "instrumental_notes": 194,
+  "events": 296,
+  "abc_measures": 54,
+  "abc_error": null,
+  "diagnostics": [
+    "measure 0: inferred 2/4 from downbeat span; declared numerators were [4, 4]",
+    "measure 26: inferred 3/4 from downbeat span; declared numerators were [4, 4, 4]",
+    "measure 34: inferred 3/4 from downbeat span; declared numerators were [4, 4, 4]",
+    "measure 41: inferred 3/4 from downbeat span; declared numerators were [4, 4, 4]",
+    "measure 50: inferred 3/4 from downbeat span; declared numerators were [4, 4, 4]",
+    "measure 0: padded leading 2/4 span to 4/4 with preceding rest"
+  ]
+}
