@@ -20,9 +20,22 @@ Reusable project skills live in `.agents/skills/<name>/SKILL.md` (discovered by 
 Load the relevant skill before doing that part of the work. The `music ...` command sketch from the
 sampling notes is not implemented; use `ffmpeg`, temporary `uv` envs, and `soundcraft-cli`.
 
+## Notes index
+
+- `vibe-sampling-2026-12-17-15-19-23/NOTES.md` — Ardour session rebuilt from the reference
+  sample chops: tracks/regions, section markers, rebuild and `ardour9-export` verification
+  commands, audio-file/git state, and Ardour XML/superclock gotchas.
+- `samples/ref/README.md` — reusable reference chop library (`samples/ref/manifest.json`):
+  grid, layout, reconstruction and reuse.
+- `analysis/ref-grid.json` — 134 BPM grid fit (offset 0.119 s) and SheetSage2
+  section/chord analysis for the reference beat.
+
 ## Layout
 
 - `.agents/skills/` — reusable agent skills (see above)
+- `samples/ref/` — reference chop samples + manifest/README (see Notes index)
+- `vibe-sampling-2026-12-17-15-19-23/` — Ardour session rebuilt from those samples; see
+  `vibe-sampling-2026-12-17-15-19-23/NOTES.md`
 - `soundcraft/` — SoundCraft session and bounce (the default engine)
 - `muser/` — muser version (JSON project + bounce)
 - `reference/` — reference audio:
