@@ -171,6 +171,21 @@ project `opencode.json` (OpenCode), Claude Code local config, and Codex global c
   in: plan free, 60 credits, test_mode false on 2026-12-17); MCP cover `dry_run` on a 5 s
   reference upload quoted 27 credits, and no paid job was started. **Pending**: no
   `MOZART_API_KEY` in `.env` yet — REST dry-run and live test song not run; add key then run.
+- **MCP capabilities (2026-12-17)**: no song-identification/fingerprint tool (cannot say what
+  old song a clip is), no direct chord/key/pitch analysis. `audio_to_midi` converts a song or
+  uploaded audio to MIDI notes (pitch/timing/duration), 16 credits/job regardless of length;
+  upload with `create_upload_link(purpose="midi")` then PUT the file to `upload_url`, then
+  `audio_to_midi(upload_id=...)` + `get_job`. `get_waveform` is loudness outline only;
+  `separate_stems` splits stems; `create_cover` preserves melody but does not identify it.
+- **MCP audio_to_midi BLOCKED as of 2026-12-17**: account has 60 credits but MCP is on the free
+  plan; `audio_to_midi` returns `payment_required` / `PUBLIC_MCP_PLAN_REQUIRED` ("Making music
+  over Mozart MCP needs Creator or above, or an API plan"). Upgrade:
+  https://mozartai.com/app/developer/upgrade?entry=mcp . The
+  `reference/stems/other.wav` upload (purpose `midi`) succeeded, the job was rejected, no job
+  created and no credits charged. Do not retry before upgrading. Request kept: MIDI for the
+  melody-bearing `samples/ref/other/*` clips. Existing local SheetSage2
+  `melody.mid` / `melody_instrumental.mid` are still available; splitting them into 54
+  per-sample MIDIs was offered but not done.
 
 ## Reference stems (2026-12-17)
 
@@ -202,6 +217,9 @@ project `opencode.json` (OpenCode), Claude Code local config, and Codex global c
   --session-dir vibe-sampling-2026-12-17-15-19-23`. Verified with
   `ardour9-export -b 24`: exported audio is bit-identical (float sample comparison) to
   `renders/ref-reconstructed-from-samples.wav`, 191.76 s, mean −14.6 dB / peak −0.6 dB.
+- Section range markers added (commit `d30a7f0`): Intro 0:00–0:31, Verse 1 0:31–1:28,
+  Chorus 1 1:28–1:57, Verse 2 1:57–2:26, Chorus 2 2:26–2:54, Outro 2:54–3:11.76; flags
+  `IsRangeMarker`, exact seconds at 48 kHz. Existing user marker `mark1` at 24.09 s kept.
 - Mozart `separate_stems` cannot split this reference directly: it needs a library song
   (cover first) and bills 23 credits per started minute (92 credits for 191.7 s vs 60
   balance). So the split stayed local.
