@@ -8385,6 +8385,442 @@
       "pinned": false
     },
     {
+      "id": 23,
+      "name": "Ref Drums",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        214,
+        82,
+        110
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "drums",
+          "clips": [
+            {
+              "id": 24,
+              "name": "drums",
+              "start": 0,
+              "length": 9204480,
+              "content": {
+                "Audio": {
+                  "source": 22,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": true,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 26,
+      "name": "Ref Bass",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        196,
+        86,
+        168
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "bass",
+          "clips": [
+            {
+              "id": 27,
+              "name": "bass",
+              "start": 0,
+              "length": 9204480,
+              "content": {
+                "Audio": {
+                  "source": 25,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": true,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 29,
+      "name": "Ref Other",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        150,
+        98,
+        206
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "other",
+          "clips": [
+            {
+              "id": 30,
+              "name": "other",
+              "start": 0,
+              "length": 9204480,
+              "content": {
+                "Audio": {
+                  "source": 28,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": true,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 32,
+      "name": "Ref Vocals",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        110,
+        104,
+        214
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "vocals",
+          "clips": [
+            {
+              "id": 33,
+              "name": "vocals",
+              "start": 0,
+              "length": 9204480,
+              "content": {
+                "Audio": {
+                  "source": 31,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": true,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
       "id": 10,
       "name": "Master 1",
       "kind": "Master",
@@ -8497,7 +8933,52 @@
       "pinned": false
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": 22,
+      "name": "drums",
+      "path": "Audio Files/drums.wav",
+      "channels": 2,
+      "frames": 9204480,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 25,
+      "name": "bass",
+      "path": "Audio Files/bass.wav",
+      "channels": 2,
+      "frames": 9204480,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 28,
+      "name": "other",
+      "path": "Audio Files/other.wav",
+      "channels": 2,
+      "frames": 9204480,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 31,
+      "name": "vocals",
+      "path": "Audio Files/vocals.wav",
+      "channels": 2,
+      "frames": 9204480,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    }
+  ],
   "videos": [],
   "busses": [
     {
@@ -8563,7 +9044,33 @@
       "track": null
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "id": 34,
+      "name": "Reference Stems",
+      "letter": "a",
+      "members": [
+        23,
+        26,
+        29,
+        32
+      ],
+      "edit": true,
+      "mix": true,
+      "active": true,
+      "color": [
+        130,
+        150,
+        170
+      ],
+      "attributes": [
+        "volume",
+        "mute",
+        "solo",
+        "record"
+      ]
+    }
+  ],
   "auto_names": {},
   "edit": {
     "tool": "Smart",
@@ -8660,7 +9167,7 @@
     ],
     "values": {}
   },
-  "next_id": 22,
+  "next_id": 35,
   "comments": "",
   "midi_originals": {}
 }

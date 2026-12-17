@@ -131,6 +131,46 @@ Base URL `https://api.acemusic.ai`, auth `Authorization: Bearer $ACE_API_KEY`.
   Test: `python3 scripts/test_ace_transcribe.py`. **Pending**: no score for the reference
   beat yet — upload failed with 402 at $0.00 balance; rerun after top-up.
 
+## Mozart AI API (song generation)
+
+Docs read 2026-12-17: https://mozartai.com/llms.txt, `/developers/docs/setup`, `/reference`.
+MCP server: `https://api.mozartai.com/mcp` (OAuth sign-in with a Mozart account). Added to
+project `opencode.json` (OpenCode), Claude Code local config, and Codex global config.
+
+- **REST**: base `https://api.mozartai.com/v1`, key from `MOZART_API_KEY` env var (`.env`
+  fallback like the ACE scripts), header `Authorization: Bearer $MOZART_API_KEY`. Every write
+  sends a fresh `idempotency-key` header.
+- **Price**: `POST /v1/songs` costs **25 credits** and makes **2 songs** with Hans 2.0
+  (`hans-2`, duration ≤ 300 s). `dry_run: true` (still needs an idempotency-key) returns the
+  estimate and spends nothing. Wait with `POST /v1/jobs/wait` (`job_ids`, `until: "complete"`,
+  `wait_seconds` ≤ 25) until `all_settled`; then `POST /v1/songs/{song_id}/download`
+  (`{"format":"mp3"}`) or use job outputs. Errors use `{"error": {type, code, message, ...}}`;
+  `INSUFFICIENT_CREDITS` / `PUBLIC_API_CREDITS_REQUIRED` are not retryable.
+- **Script**: `scripts/mozart_generate.py --prompt "..." --dry-run` prices it first;
+  `python3 scripts/mozart_generate.py --prompt "..." [--lyrics ...|--instrumental] [--title ...]
+  [--duration-seconds N] [--format mp3] [--out-dir mozart]` submits, prints the job id, waits,
+  and saves `mozart/<job_id>-1.mp3`, `-2.mp3`. Resume with `MOZART_JOB_ID=<job_id>` or retry an
+  unresolved submission with `MOZART_IDEMPOTENCY_KEY=<key>` (same inputs, within 24 h).
+  Test: `python3 scripts/test_mozart_generate.py`. **MCP connected** in OpenCode (user signed
+  in: plan free, 60 credits, test_mode false on 2026-12-17); MCP cover `dry_run` on a 5 s
+  reference upload quoted 27 credits, and no paid job was started. **Pending**: no
+  `MOZART_API_KEY` in `.env` yet — REST dry-run and live test song not run; add key then run.
+
+## Reference stems (2026-12-17)
+
+- Reference beat `reference/[...].mp3` (191.7 s) was split locally with Demucs 4.1.0
+  (`htdemucs`, GPU; temporary venv under `/tmp/opencode`, not persistent) into four stems:
+  `reference/stems/{drums,bass,other,vocals}.wav` — 48 kHz / 24-bit stereo, 191.76 s.
+- Imported into `soundcraft/say-you-will.scraft` as audio tracks 23/26/29/32 named
+  `Ref Drums`, `Ref Bass`, `Ref Other`, `Ref Vocals`, grouped under `Reference Stems` and
+  muted so the existing 16-bar beat mix stays clean. SoundCraft copied them to
+  `soundcraft/Audio Files/*.wav`; keep that folder with the session. The timeline is now
+  full-length 191.76 s; unmute/solo the group to sample. Whole-session bounce check:
+  −16.54 LUFS, peak −0.87 dBFS.
+- Mozart `separate_stems` cannot split this reference directly: it needs a library song
+  (cover first) and bills 23 credits per started minute (92 credits for 191.7 s vs 60
+  balance). So the split stayed local.
+
 ## SheetSage2 (audio → lead sheet via Colab)
 
 SheetSage2 (`m-a-p/SheetSage2`, 57M adapter over 2.5GB MERT-v2-FullSong) works via the

@@ -9,6 +9,7 @@
 
 # SoundCraft local state and backups
 Autosave/
+Backups/
 *.bak
 *.scraft.bak
 *.tmp
