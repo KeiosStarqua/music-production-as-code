@@ -9,7 +9,11 @@ Indie x bedroom pop beat for the song **"Say You Will"**, made with **SoundCraft
 
 - `soundcraft/` — SoundCraft session and bounce (the default engine)
 - `muser/` — muser version (JSON project + bounce)
-- `reference/` — reference audio
+- `reference/` — reference audio:
+  `[FREE] Indie x Bedroom Pop Type Beat - ＂say you will＂.mp3` (191.7 s)
+- `scripts/` — ACE Music API helpers + local fake-API tests
+- `scores/` — target output for `scripts/ace_transcribe.py` (not created until a
+  transcription succeeds)
 
 ## Deliverables
 
@@ -90,6 +94,39 @@ $SC run --in soundcraft/say-you-will.scraft --in-place \
 - To bounce: `file.bounce_mix` or `$SC script/run --bounce out.wav`; bounce output reports
   LUFS, peak, and true peak.
 - SoundCraft stores sessions as plain JSON (`.scraft`) and created a `.git` repo in this folder.
+
+## ACE Music API (song generation + score transcription)
+
+Docs: https://acemusic.ai/api-docs/ (Markdown pages: append `.md`, index at
+https://acemusic.ai/api-docs/llms.txt; OpenAPI at `/api-docs/openapi.json`).
+Base URL `https://api.acemusic.ai`, auth `Authorization: Bearer $ACE_API_KEY`.
+
+- **Key**: `.env` in the repo root holds `ACE_API_KEY` and is gitignored. The scripts
+  load `.env` from the **current directory**; already-exported env vars win. Never
+  print or commit the key. Optional env: `ACE_API_BASE_URL`, `ACE_IDEMPOTENCY_KEY`,
+  `ACE_TASK_ID`, `ACE_AUDIO_URL` (resume/reuse without re-uploading/re-submitting).
+- **Billing — BLOCKED as of 2026-12-17**: account balance is **$0.00**. Live calls fail
+  at the first paid step with `HTTP 402 insufficient_credit` and are **not charged**
+  (`... this task costs $0.12/$0.01, available $0.00`). Top up in the AceMusic console
+  before retrying. Prices: `acemusic1.0` song $0.12; transcription $0.10; audio upload
+  $0.01 (transcribe = $0.11 total).
+- **Workflow**: async. Upload audio (`POST /v1/uploads`, multipart field `file`; mp3/wav/
+  flac/ogg/m4a, ≤64 MB, ≤480 s; link valid 7 days) → `POST /v1/tasks` with header
+  `Idempotency-Key` → poll `GET /v1/tasks/{task_id}` every ~5 s until `succeeded` /
+  `failed` → download result URLs (valid 7 days, no API key needed). Decide retry by
+  `error.retryable`; reuse the same key + body after an interrupted submission; use a
+  new key for a new task after a confirmed failure. Scripts have a 900 s wait limit.
+- **Song generation**: `scripts/ace_generate.py --style "..." --lyrics $'[Verse]\n...' --out song.mp3`
+  submits `{"capability":"song_generate","params":{"model":"acemusic1.0","caption":...,"lyrics":...,
+  "formats":["mp3"]}}`; result MP3 is `result.songs[0].audio_url`. Test:
+  `python3 scripts/test_ace_generate.py`.
+- **Score transcription**: `scripts/ace_transcribe.py 'reference/…mp3' --out-dir scores/say-you-will`
+  uploads then submits `{"capability":"score_transcribe","params":{"audio_url":url}}`.
+  Saves `result.json`, `score.abc`, `melody.abc`, `melody.mid`, `full.mid` when present.
+  Result fields: `bpm` (0 if <2 beats found), `beats`, `downbeats`, `chords[]` (`E:maj7`
+  colon notation), `keys[]`, `structures[]`, `abc`/`abc_melody` (may be null), MIDI URLs.
+  Test: `python3 scripts/test_ace_transcribe.py`. **Pending**: no score for the reference
+  beat yet — upload failed with 402 at $0.00 balance; rerun after top-up.
 
 ## Verification
 
