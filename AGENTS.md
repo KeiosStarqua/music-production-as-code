@@ -3,12 +3,19 @@
 Indie x bedroom pop beat for the song **"Say You Will"**, made with **SoundCraft 0.21.0**.
 
 **Rule: make the music in this repo.** Any music/beat work for this project happens here
-(edit the session, bounce here, update notes/files in this folder) — not in another folder.
+(edit the session, bounce here, update notes/files in this repo) — not in another folder.
+
+## Layout
+
+- `soundcraft/` — SoundCraft session and bounce (the default engine)
+- `muser/` — muser version (JSON project + bounce)
+- `reference/` — reference audio
 
 ## Deliverables
 
-- `say-you-will.scraft` — editable SoundCraft session (JSON)
-- `say-you-will.wav` — stereo bounce, 48 kHz / 24-bit, ~28.66 s
+- `soundcraft/say-you-will.scraft` — editable SoundCraft session (JSON)
+- `soundcraft/say-you-will.wav` — stereo bounce, 48 kHz / 24-bit, ~28.66 s
+- `muser/say-you-will.muser.json` + `muser/say-you-will.muser.wav` — muser version
 
 ## Song spec
 
@@ -48,20 +55,20 @@ Useful commands:
 $SC commands --json          # all engine commands + params
 $SC describe <command>       # one command's JSON schema
 $SC plugins                  # built-in plugin ids
-$SC run --in say-you-will.scraft --inspect --compact
+$SC run --in soundcraft/say-you-will.scraft --inspect --compact
 $SC run --cmd 'session.new={"name":"X"}'
 ```
 
 Script files (`$SC script file.sc`) take one `ID JSON` per line (no `=`).
 `run --cmd` takes `ID=JSON`.
 
-Edit + re-render (saving over the input needs `--in-place`):
+Edit + re-render (saving over the input needs `--in-place`), from the repo root:
 
 ```sh
-$SC run --in say-you-will.scraft --in-place \
+$SC run --in soundcraft/say-you-will.scraft --in-place \
   --cmd 'mix.volume={"tracks":["Drums"],"db":-3}' \
-  --save say-you-will.scraft \
-  --bounce say-you-will.wav
+  --save soundcraft/say-you-will.scraft \
+  --bounce soundcraft/say-you-will.wav
 ```
 
 ### SoundCraft facts learned the hard way
