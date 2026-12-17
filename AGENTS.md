@@ -194,6 +194,14 @@ project `opencode.json` (OpenCode), Claude Code local config, and Codex global c
   each source stem bit-exactly, and summing the four reconstructed stems reproduces the
   full mix (`renders/ref-reconstructed-from-samples.wav`). Grid analysis:
   `analysis/ref-grid.json`.
+- Ardour session `vibe-sampling-2026-12-17-15-19-23/` is rebuilt from those samples:
+  4 tracks (`Ref Drums`, `Ref Bass`, `Ref Other`, `Ref Vocals`), 54 regions each (intro +
+  phrase_01..53) at exact sample positions, tempo 134 BPM, all unmuted, region fades off;
+  sample WAVs copied into `interchange/<session>/audiofiles/` (gitignored). Rebuild with
+  `python3 scripts/build_ardour_sample_session.py --manifest samples/ref/manifest.json
+  --session-dir vibe-sampling-2026-12-17-15-19-23`. Verified with
+  `ardour9-export -b 24`: exported audio is bit-identical (float sample comparison) to
+  `renders/ref-reconstructed-from-samples.wav`, 191.76 s, mean −14.6 dB / peak −0.6 dB.
 - Mozart `separate_stems` cannot split this reference directly: it needs a library song
   (cover first) and bills 23 credits per started minute (92 credits for 191.7 s vs 60
   balance). So the split stayed local.
