@@ -22,10 +22,10 @@ sampling notes is not implemented; use `ffmpeg`, temporary `uv` envs, and `sound
 
 ## Notes index
 
-- `vibe-sampling-2026-12-17-15-19-23/NOTES.md` — Ardour session rebuilt from the reference
+- `../itsyou/NOTES.md` — Ardour session rebuilt from the reference
   sample chops: tracks/regions, section markers, rebuild and `ardour9-export` verification
   commands, audio-file/git state, and Ardour XML/superclock gotchas.
-- `samples/ref/README.md` — reusable reference chop library (`samples/ref/manifest.json`):
+- `../itsyou/audio/samples/ref/README.md` — reusable reference chop library (`../itsyou/audio/samples/ref/manifest.json`):
   grid, layout, reconstruction and reuse.
 - `analysis/ref-grid.json` — 134 BPM grid fit (offset 0.119 s) and SheetSage2
   section/chord analysis for the reference beat.
@@ -33,12 +33,12 @@ sampling notes is not implemented; use `ffmpeg`, temporary `uv` envs, and `sound
 ## Layout
 
 - `.agents/skills/` — reusable agent skills (see above)
-- `samples/ref/` — reference chop samples + manifest/README (see Notes index)
-- `vibe-sampling-2026-12-17-15-19-23/` — Ardour session rebuilt from those samples; see
-  `vibe-sampling-2026-12-17-15-19-23/NOTES.md`
+- `../itsyou/audio/samples/ref/` — reference chop samples + manifest/README (see Notes index)
+- `../itsyou/` — Ardour session rebuilt from those samples; see
+  `../itsyou/NOTES.md`
 - `soundcraft/` — SoundCraft session and bounce (the default engine)
 - `muser/` — muser version (JSON project + bounce)
-- `reference/` — reference audio:
+- `../itsyou/audio/reference/` — reference audio:
   `[FREE] Indie x Bedroom Pop Type Beat - ＂say you will＂.mp3` (191.7 s)
 - `scripts/` — ACE Music API helpers + local fake-API tests
 - `scores/` — score transcriptions:
@@ -152,7 +152,7 @@ Base URL `https://api.acemusic.ai`, auth `Authorization: Bearer $ACE_API_KEY`.
   submits `{"capability":"song_generate","params":{"model":"acemusic1.0","caption":...,"lyrics":...,
   "formats":["mp3"]}}`; result MP3 is `result.songs[0].audio_url`. Test:
   `python3 scripts/test_ace_generate.py`.
-- **Score transcription**: `scripts/ace_transcribe.py 'reference/…mp3' --out-dir scores/say-you-will`
+- **Score transcription**: `scripts/ace_transcribe.py '../itsyou/audio/reference/…mp3' --out-dir scores/say-you-will`
   uploads then submits `{"capability":"score_transcribe","params":{"audio_url":url}}`.
   Saves `result.json`, `score.abc`, `melody.abc`, `melody.mid`, `full.mid` when present.
   Result fields: `bpm` (0 if <2 beats found), `beats`, `downbeats`, `chords[]` (`E:maj7`
@@ -194,48 +194,16 @@ project `opencode.json` (OpenCode), Claude Code local config, and Codex global c
   plan; `audio_to_midi` returns `payment_required` / `PUBLIC_MCP_PLAN_REQUIRED` ("Making music
   over Mozart MCP needs Creator or above, or an API plan"). Upgrade:
   https://mozartai.com/app/developer/upgrade?entry=mcp . The
-  `reference/stems/other.wav` upload (purpose `midi`) succeeded, the job was rejected, no job
+  `../itsyou/audio/reference/stems/other.wav` upload (purpose `midi`) succeeded, the job was rejected, no job
   created and no credits charged. Do not retry before upgrading. Request kept: MIDI for the
-  melody-bearing `samples/ref/other/*` clips. Existing local SheetSage2
+  melody-bearing `../itsyou/audio/samples/ref/other/*` clips. Existing local SheetSage2
   `melody.mid` / `melody_instrumental.mid` are still available; splitting them into 54
   per-sample MIDIs was offered but not done.
 
-## Reference stems (2026-12-17)
+## Reference stems / Ardour session
 
-- Reference beat `reference/[...].mp3` (191.7 s) was split locally with Demucs 4.1.0
-  (`htdemucs`, GPU; temporary venv under `/tmp/opencode`, not persistent) into four stems:
-  `reference/stems/{drums,bass,other,vocals}.wav` — 48 kHz / 24-bit stereo, 191.76 s.
-- Imported into `soundcraft/say-you-will.scraft` as audio tracks named `Ref Drums`,
-  `Ref Bass`, `Ref Other`, `Ref Vocals`. SoundCraft copied them to
-  `soundcraft/Audio Files/*.wav`; keep that folder with the session. The timeline is now
-  full-length 191.76 s (9204480 samples). Whole-session bounce check:
-  −16.54 LUFS, peak −0.87 dBFS.
-- Current state after commit `181ecf7`: the old 16-bar instrument tracks and `Ref Vocals`
-  were removed; only `Ref Drums`, `Ref Bass`, `Ref Other` (unmuted) and `Master 1` remain
-  over the full reference length. Groups `Reference Stems` and `Group 2` both list tracks
-  23/26/29; verify live before editing.
-- Reusable chops of all four stems live in `samples/ref/`: intro + 53 two-bar phrase
-  samples per stem (bars 2–107, 134 BPM, grid offset 0.119 s), with
-  `samples/ref/manifest.json` (`bars`, `section`, `chord`, file paths, PCM hashes) and
-  `samples/ref/README.md`. WAVs are gitignored (211 MB locally). Rebuild/verify with
-  `scripts/chop_reference_samples.py`: concatenating clips in manifest order reconstructs
-  each source stem bit-exactly, and summing the four reconstructed stems reproduces the
-  full mix (`renders/ref-reconstructed-from-samples.wav`). Grid analysis:
-  `analysis/ref-grid.json`.
-- Ardour session `vibe-sampling-2026-12-17-15-19-23/` is rebuilt from those samples:
-  4 tracks (`Ref Drums`, `Ref Bass`, `Ref Other`, `Ref Vocals`), 54 regions each (intro +
-  phrase_01..53) at exact sample positions, tempo 134 BPM, all unmuted, region fades off;
-  sample WAVs copied into `interchange/<session>/audiofiles/` (gitignored). Rebuild with
-  `python3 scripts/build_ardour_sample_session.py --manifest samples/ref/manifest.json
-  --session-dir vibe-sampling-2026-12-17-15-19-23`. Verified with
-  `ardour9-export -b 24`: exported audio is bit-identical (float sample comparison) to
-  `renders/ref-reconstructed-from-samples.wav`, 191.76 s, mean −14.6 dB / peak −0.6 dB.
-- Section range markers added (commit `d30a7f0`): Intro 0:00–0:31, Verse 1 0:31–1:28,
-  Chorus 1 1:28–1:57, Verse 2 1:57–2:26, Chorus 2 2:26–2:54, Outro 2:54–3:11.76; flags
-  `IsRangeMarker`, exact seconds at 48 kHz. Existing user marker `mark1` at 24.09 s kept.
-- Mozart `separate_stems` cannot split this reference directly: it needs a library song
-  (cover first) and bills 23 credits per started minute (92 credits for 191.7 s vs 60
-  balance). So the split stayed local.
+Moved to `../itsyou/` (see `../itsyou/AGENTS.md`): reference mp3, Demucs stems, `vocal.wav`,
+sample chops, the Ardour session and its scripts.
 
 ## SheetSage2 (audio → lead sheet via Colab)
 
