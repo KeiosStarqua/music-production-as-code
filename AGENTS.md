@@ -2,6 +2,9 @@
 
 Indie x bedroom pop beat for the song **"Say You Will"**, made with **SoundCraft 0.21.0**.
 
+**Rule: make the music in this repo.** Any music/beat work for this project happens here
+(edit the session, bounce here, update notes/files in this folder) — not in another folder.
+
 ## Deliverables
 
 - `say-you-will.scraft` — editable SoundCraft session (JSON)
